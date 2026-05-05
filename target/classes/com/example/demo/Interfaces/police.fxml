@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+
+<HBox spacing="20"
+      xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="com.example.demo.controllers.PoliceController"
+      style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <VBox spacing="15" prefWidth="420"
+          style="-fx-background-color: #1e293b; -fx-padding:20; -fx-background-radius:12; -fx-border-color: #334155; -fx-border-width: 1;">
+
+        <Label text="🚓 Police Records"
+               style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill: #38bdf8;" />
+
+        <TextField fx:id="txtSearch"
+                   promptText="🔍 Search vehicle..."
+                   style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-prompt-text-fill: #94a3b8; -fx-background-radius:8;" />
+
+        <GridPane hgap="10" vgap="10">
+
+            <Label text="Vehicle ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold;"/>
+            <TextField fx:id="txtVehicleId" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-border-color: #475569; -fx-border-radius: 4;"/>
+
+            <Label text="Officer:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold;"/>
+            <TextField fx:id="txtOfficer" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-border-color: #475569; -fx-border-radius: 4;"/>
+
+            <Label text="Status:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold;"/>
+            <ComboBox fx:id="cbStatus" GridPane.rowIndex="2" GridPane.columnIndex="1"
+                      style="-fx-background-color: #0f172a; -fx-mark-color: #38bdf8;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Clear"/>
+                        <String fx:value="Stolen"/>
+                        <String fx:value="Suspicious"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Notes:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: #f8fafc; -fx-font-weight: bold;"/>
+            <TextField fx:id="txtNotes" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                       style="-fx-background-color: #0f172a; -fx-text-fill: white; -fx-border-color: #475569; -fx-border-radius: 4;"/>
+
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Add" onAction="#handleAdd"
+                    style="-fx-background-color:#10b981; -fx-text-fill:white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Update" onAction="#handleUpdate"
+                    style="-fx-background-color:#f59e0b; -fx-text-fill:white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+            <Button text="Delete" onAction="#handleDelete"
+                    style="-fx-background-color:#ef4444; -fx-text-fill:white; -fx-font-weight: bold; -fx-cursor: hand;"/>
+        </HBox>
+
+    </VBox>
+
+    <VBox spacing="10" HBox.hgrow="ALWAYS"
+          style="-fx-background-color: #1e293b; -fx-padding:20; -fx-background-radius:12; -fx-border-color: #334155; -fx-border-width: 1;">
+
+        <Label text="📋 All Records"
+               style="-fx-font-size:18px; -fx-font-weight:bold; -fx-text-fill: #f8fafc;" />
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #0f172a; -fx-control-inner-background: #0f172a; -fx-text-background-color: white;">
+
+            <columns>
+                <TableColumn fx:id="colVehicleId" text="Vehicle ID" prefWidth="120"/>
+                <TableColumn fx:id="colOfficer" text="Officer" prefWidth="120"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="120"/>
+                <TableColumn fx:id="colNotes" text="Notes" prefWidth="200"/>
+            </columns>
+
+        </TableView>
+
+    </VBox>
+
+</HBox>

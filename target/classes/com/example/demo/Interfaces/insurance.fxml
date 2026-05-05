@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.effect.DropShadow?>
+<?import javafx.collections.FXCollections?>
+<?import java.lang.String?>
+<?import javafx.scene.chart.PieChart?>
+
+<HBox spacing="20"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.demo.controllers.InsuranceController"
+      style="-fx-background-color: linear-gradient(to bottom right, #1a1c20, #2c3e50);">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <VBox spacing="15" HBox.hgrow="ALWAYS"
+          style="-fx-background-color: #24292e; -fx-padding:20; -fx-background-radius:15; -fx-border-color: #3f4448; -fx-border-radius: 15;">
+
+        <Label text="🛡️ Smart Vehicle Tracking System"
+               style="-fx-font-size:24px; -fx-font-weight:bold; -fx-text-fill: #ecf0f1;" />
+
+        <TextField fx:id="txtSearch" promptText="🔍 Search vehicle..."
+                   style="-fx-background-color: #3b4248; -fx-text-fill: white; -fx-background-radius: 20; -fx-border-radius: 20; -fx-padding: 8;"/>
+
+        <GridPane hgap="15" vgap="12">
+            <Label text="Vehicle ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-text-fill: #8be9fd;"/>
+            <TextField fx:id="txtVehicleId" GridPane.rowIndex="0" GridPane.columnIndex="1"
+                       style="-fx-background-color: #3b4248; -fx-text-fill: white; -fx-background-radius: 5;"/>
+
+            <Label text="Owner Name:" GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-text-fill: #8be9fd;"/>
+            <TextField fx:id="txtOwner" GridPane.rowIndex="1" GridPane.columnIndex="1"
+                       style="-fx-background-color: #3b4248; -fx-text-fill: white; -fx-background-radius: 5;"/>
+
+            <Label text="Insurance Status:" GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-text-fill: #8be9fd;"/>
+            <ComboBox fx:id="cbStatus" GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="150"
+                      style="-fx-background-color: #3b4248; -fx-mark-color: white; -fx-background-radius: 5;">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="Active"/>
+                        <String fx:value="Expired"/>
+                        <String fx:value="Claimed"/>
+                    </FXCollections>
+                </items>
+            </ComboBox>
+
+            <Label text="Claim Amount:" GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-font-weight: bold; -fx-text-fill: #8be9fd;"/>
+            <TextField fx:id="txtClaim" GridPane.rowIndex="3" GridPane.columnIndex="1"
+                       style="-fx-background-color: #3b4248; -fx-text-fill: white; -fx-background-radius: 5;"/>
+        </GridPane>
+
+        <HBox spacing="15">
+            <Button text="Add Record" onAction="#handleAdd"
+                    style="-fx-background-color:#27ae60; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius: 8; -fx-padding: 8 20;"/>
+            <Button text="Update" onAction="#handleUpdate"
+                    style="-fx-background-color:#2980b9; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius: 8; -fx-padding: 8 20;"/>
+            <Button text="Delete" onAction="#handleDelete"
+                    style="-fx-background-color:#c0392b; -fx-text-fill:white; -fx-font-weight:bold; -fx-background-radius: 8; -fx-padding: 8 20;"/>
+        </HBox>
+
+        <TableView fx:id="table" VBox.vgrow="ALWAYS"
+                   style="-fx-background-color: #24292e; -fx-control-inner-background: #24292e; -fx-background-radius: 8; -fx-border-color: #3f4448;">
+            <columns>
+                <TableColumn fx:id="colVehicleId" text="Vehicle ID" prefWidth="100"/>
+                <TableColumn fx:id="colOwner" text="Owner Name" prefWidth="150"/>
+                <TableColumn fx:id="colStatus" text="Status" prefWidth="100"/>
+                <TableColumn fx:id="colClaim" text="Claim Amount" prefWidth="120"/>
+            </columns>
+        </TableView>
+
+    </VBox>
+
+    <VBox spacing="20" HBox.hgrow="ALWAYS"
+          style="-fx-background-color:#24292e; -fx-padding:20; -fx-background-radius:15; -fx-border-color: #3f4448; -fx-border-radius: 15;">
+
+        <Label text="📊 Insurance Dashboard"
+               style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill: #ecf0f1;" />
+
+        <Separator style="-fx-opacity: 0.2;"/>
+
+        <PieChart fx:id="pieChart" title="Policy Distribution"
+                  style="-fx-pie-label-visible: true; -fx-font-size: 14px; -fx-text-fill: white;"/>
+
+    </VBox>
+
+</HBox>

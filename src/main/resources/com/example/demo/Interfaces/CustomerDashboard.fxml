@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane style="-fx-background-color: linear-gradient(to bottom right, #0f172a, #1e293b);" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.demo.controllers.CustomerDashboardController">
+
+    <top>
+        <HBox spacing="10" style="-fx-padding:15; -fx-alignment:center-left; -fx-background-color: #111827; -fx-border-color: #334155; -fx-border-width: 0 0 1 0;">
+
+            <Label style="-fx-text-fill: #38bdf8; -fx-font-size:20px; -fx-font-weight:bold;" text="🚗 Smart Vehicle Tracking System " />
+
+            <Region HBox.hgrow="ALWAYS" />
+
+            <Button onAction="#handleLogout" style="-fx-background-color: #ef4444; -fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5;" text="Logout" />
+        </HBox>
+    </top>
+
+    <left>
+        <VBox prefWidth="200" spacing="20" style="-fx-padding:20; -fx-background-color: #111827; -fx-border-color: #334155; -fx-border-width: 0 1 0 0;">
+
+            <Label style="-fx-text-fill: #94a3b8; -fx-font-weight:bold; -fx-text-transform: uppercase; -fx-font-size: 11px;" text="User Menu" />
+
+            <Button onAction="#openSearch" style="-fx-background-color: #3b82f6; -fx-text-fill: white; -fx-pref-width: 160; -fx-font-weight: bold; -fx-background-radius: 8;" text="🔍 Search Vehicle" />
+
+            <Button onAction="#openPurchases" style="-fx-background-color: #10b981; -fx-text-fill: white; -fx-pref-width: 160; -fx-font-weight: bold; -fx-background-radius: 8;" text="🛒 My Purchases" />
+        </VBox>
+    </left>
+
+    <center>
+        <StackPane fx:id="contentArea">
+
+            <VBox alignment="CENTER" spacing="25" style="-fx-padding:30;">
+
+                <Label style="-fx-font-size:28px; -fx-text-fill: #f8fafc; -fx-font-weight:bold;" text="Welcome 👋" />
+
+                <Label style="-fx-text-fill: #cbd5e1; -fx-font-size: 14px;" text="Search vehicles, view services and purchase easily." />
+
+                <VBox alignment="CENTER" spacing="10" style="-fx-background-color: rgba(30, 41, 59, 0.7); -fx-padding:15; -fx-background-radius:15; -fx-border-color: rgba(255,255,255,0.1); -fx-border-width: 1;">
+
+                    <ImageView fitHeight="154.0" fitWidth="314.0" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 0);">
+                        <image>
+                            <Image url="@../Downloads/images (5).jpg" />
+                        </image>
+                    </ImageView>
+
+                    <Label style="-fx-text-fill: #38bdf8; -fx-font-weight: bold;" text="Compare vehicle prices easily" />
+                </VBox>
+
+                <VBox alignment="CENTER" spacing="10" style="-fx-background-color: rgba(30, 41, 59, 0.7); -fx-padding:15; -fx-background-radius:15; -fx-border-color: rgba(255,255,255,0.1); -fx-border-width: 1;">
+
+                    <ImageView fitHeight="138.0" fitWidth="312.0" style="-fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 10, 0, 0, 0);">
+                        <image>
+                            <Image url="@../Downloads/images (7).jpg" />
+                        </image>
+                    </ImageView>
+
+                    <Label style="-fx-text-fill: #10b981; -fx-font-weight: bold;" text="Secure and fast transactions" />
+                </VBox>
+
+            </VBox>
+
+        </StackPane>
+    </center>
+
+</BorderPane>

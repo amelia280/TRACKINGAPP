@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.shape.Rectangle?>
+
+<VBox spacing="25"
+      xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.demo.controllers.LoginController"
+      alignment="CENTER"
+      style="-fx-background-color: linear-gradient(to bottom, #020c1b, #0a192f);">
+
+    <padding>
+        <Insets top="50" bottom="50" left="50" right="50"/>
+    </padding>
+
+    <StackPane maxWidth="120" maxHeight="120">
+        <ImageView fx:id="logoImage"
+                   fitHeight="120"
+                   fitWidth="120"
+                   preserveRatio="true"
+                   style="
+                        -fx-effect: dropshadow(three-pass-box, #64ffda, 20, 0, 0, 0);
+                   "
+                   onMouseEntered="#handleImageHoverIn"
+                   onMouseExited="#handleImageHoverOut">
+            <image>
+                <Image url="@../Downloads/download (6).jpg"/>
+            </image>
+            <clip>
+                <Rectangle width="120" height="120" arcWidth="30" arcHeight="30"/>
+            </clip>
+        </ImageView>
+    </StackPane>
+
+    <Label text="🚗 Smart Vehicle Tracking System"
+           style="-fx-font-size:32px;
+                  -fx-text-fill: #ccd6f6;
+                  -fx-font-weight:bold;
+                  -fx-effect:dropshadow(gaussian, rgba(100,255,218,0.3), 15, 0.5, 0, 0);" />
+
+    <VBox spacing="20"
+          maxWidth="380"
+          alignment="CENTER"
+          style="-fx-background-color: rgba(17, 34, 64, 0.8);
+                 -fx-padding:35;
+                 -fx-background-radius:20;
+                 -fx-border-radius:20;
+                 -fx-border-color: rgba(100, 255, 218, 0.2);
+                 -fx-border-width: 1.5;
+                 -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 25, 0, 0, 10);">
+
+        <TextField fx:id="txtUsername"
+                   promptText="Username"
+                   style="-fx-background-color: #0a192f;
+                          -fx-text-fill: #64ffda;
+                          -fx-prompt-text-fill: #495670;
+                          -fx-background-radius:10;
+                          -fx-border-color:#233554;
+                          -fx-padding:12;" />
+
+        <PasswordField fx:id="txtPassword"
+                       promptText="Password"
+                       style="-fx-background-color: #0a192f;
+                              -fx-text-fill: #64ffda;
+                              -fx-prompt-text-fill: #495670;
+                              -fx-background-radius:10;
+                              -fx-border-color:#233554;
+                              -fx-padding:12;" />
+
+        <ComboBox fx:id="cbRole"
+                  promptText="Select Role"
+                  maxWidth="Infinity"
+                  style="-fx-background-color: #0a192f;
+                         -fx-background-radius: 10;
+                         -fx-border-color: #233554;
+                         -fx-padding: 5;">
+
+        </ComboBox>
+
+        <Button text="SIGN IN"
+                onAction="#handleLogin"
+                maxWidth="Infinity"
+                style="-fx-background-color: transparent;
+                       -fx-text-fill: #64ffda;
+                       -fx-border-color: #64ffda;
+                       -fx-border-radius: 12;
+                       -fx-border-width: 2;
+                       -fx-font-weight: bold;
+                       -fx-padding: 12;
+                       -fx-cursor: hand;"
+                onMouseEntered="#handleButtonHoverIn"
+                onMouseExited="#handleButtonHoverOut"
+                onMousePressed="#handleButtonPress"
+                onMouseReleased="#handleButtonRelease"/>
+
+        <HBox spacing="10" alignment="CENTER">
+            <Button text="REGISTER"
+                    onAction="#handleRegister"
+                    HBox.hgrow="ALWAYS"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: #64ffda;
+                           -fx-text-fill: #0a192f;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 12;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;" />
+
+            <Button text="CANCEL"
+                    onAction="#handleCancel"
+                    HBox.hgrow="ALWAYS"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #ff4d4d;
+                           -fx-border-color: #ff4d4d;
+                           -fx-border-radius: 12;
+                           -fx-border-width: 2;
+                           -fx-font-weight: bold;
+                           -fx-padding: 12;
+                           -fx-cursor: hand;" />
+        </HBox>
+
+    </VBox>
+
+</VBox>
